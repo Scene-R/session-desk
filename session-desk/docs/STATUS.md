@@ -1,5 +1,9 @@
 # Session Desk 상태 · 2026-09-22
 
+## GitHub 보관 완료
+
+현재 소스0.2.1을 비공개 https://github.com/Scene-R/session-desk 에 push했다. 소스커밋 a50cd62, 태그 session-desk-v0.2.1-prototype.1. 별도checkout output/session-desk-git, 복사본26/26 통과. DB/로그/비밀/게임 제외. 상세 GIT_BACKUP.md. 아래 Git미완료 기록은 업로드 전 이력이다. 라이브 실행/DB 유지, 웹배포 아님.
+
 ## 최신 수정: 0.2.1-prototype.1 — 프로젝트·작업 인식
 
 원인: thread/list의 현재 cwd제한, project/list 미구현, 수동조회 UI로 인해 실제 다른 프로젝트·작업이 보이지 않았다.
