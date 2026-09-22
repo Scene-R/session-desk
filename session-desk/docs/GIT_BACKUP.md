@@ -1,5 +1,15 @@
 # GitHub 보관 · 2026-09-22
 
+## 최신 보관: 0.3.0-prototype.1
+
+- 기존 비공개 Scene-R/session-desk에 main과 태그를 atomic push 완료.
+- 소스 커밋 `b37a60ea431c8f8cf40b9e7c48222beac9a5edc6`, 태그 `session-desk-v0.3.0-prototype.1`.
+- 원본54/54검사 통과, 복사한 소스46파일 SHA256 동일 확인, staged diff --check 통과. DB·대화·로그·비밀파일·게임·노가리 branding초안 제외.
+- publishing checkout의 기존 yellow README초안은 보존한 채 인덱스에 기존 공개 README의 버전문구만 갱신해 커밋했다. 현재 남은 README수정/brand미추적파일은 후속캐릭터 디자인용이다.
+- 실행 주소는 여전히 PC로컬 http://127.0.0.1:4318/ 이며 GitHub push는 웹배포가 아니다. 태그는 검증소스에 고정하고 본 보관기록은 후속문서 커밋으로 반영.
+
+## 이전 보관: 0.2.1-prototype.1
+
 - 저장소: https://github.com/Scene-R/session-desk (비공개)
 - 제품 버전: 0.2.1-prototype.1
 - 소스 스냅샷 커밋: a50cd62

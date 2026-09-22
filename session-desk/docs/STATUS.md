@@ -2,6 +2,8 @@
 
 ## 최신 완료: 0.3.0-prototype.1 — 자동 모니터링
 
+GitHub 비공개 Scene-R/session-desk에 검증소스 b37a60e 및 태그 session-desk-v0.3.0-prototype.1 push 완료. 소스46파일 복사동일성 확인. 원본대화/DB/노가리 branding초안 제외. GIT_BACKUP.md 참조.
+
 - 기본화면에서 실제 Codex 프로젝트/작업/최근요청/진행메시지/최종응답 자동표시. 별도 관리등록 불필요. 프로젝트선택 유지·검색·대화/파일변경/명령결과/서브에이전트활동 상세.
 - 첫관찰은 과거이력으로 기준설정, 새 terminal 결과만 강조/확인, 브라우저 recent100 ID로 새로고침 중복방지. 화면활성시30초갱신, 서버20초캐시/동시요청합침, 최근24작업·작업당3turn/60item 수집.
 - 현재 실행상태는 미확인. 저장턴의 완료시각이 있는 경우만 최근요청 결과를 표시. 조회경합/겹치지않는이력은 unknown+경고. reasoning/명령원문·출력/diff 제외. 원본 작업의 start/resume/interrupt 호출 없음.
