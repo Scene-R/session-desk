@@ -1,0 +1,1 @@
+{"name":"session-desk","private":true,"type":"module","version":"0.2.1-prototype.1","scripts":{"start":"node manager.mjs start --open","stop":"node manager.mjs stop","status":"node manager.mjs status","test":"node --test tests/*.test.mjs"},"engines":{"node":">=24"}}
