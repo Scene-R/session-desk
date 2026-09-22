@@ -1,5 +1,15 @@
 # 작업 분배 · 2026-09-22
 
+## 0.3.0 자동 모니터링
+
+- 공통 계약: MONITOR_CONTRACT.md. 독립 구현 work_id=988d8440-e11c-4093-bdaf-ab4777a14e5f, DB 기록은 메인이 집계.
+- 메인: server.mjs, tests/monitor-server.test.mjs, 버전/기록/통합/Git, 실제 Codex 조회 및 4318 브라우저 검증.
+- monitor_collector(부모 모델): monitor.mjs, tests/monitor-collector.test.mjs, tests/fixtures/monitor-fake.mjs. 읽기 전용 수집/투영 및 실제 자식 RPC 회귀.
+- monitor_ui(부모 모델): public/index.html,app.js,style.css. 자동 모니터링/대화/알림/오류/반응형.
+- monitor_review(부모 모델): 읽기 전용 독립 검토. 최신턴 스냅샷 경합·상세 연결오류 표시 누락 P2 발견, 각 소유자 수정.
+- monitor_qa(gpt-5.6-luna/low): 격리 4329 서버의 실제 브라우저 알림·확인·새로고침·연결실패 검증, QA_MONITOR_LUNA.md만. Spark 미지원, 이전 사용자 허용 경량 모델. 실제 4318 사용자 기록은 수정하지 않음.
+- 최대 동시 서브에이전트3개. 공통 계약/설정/Git/문서 통합은 메인 단독 관리. 다른 게임·메모·영상 프로젝트 및 진행중 노가리 README초안은 유지.
+
 공통 규격: CONTRACT.md. 모든 작업자는 공유 폴더이며 소유 경로만 수정했다.
 
 | 작업 | 담당 | 소유 경로 | 상태 |

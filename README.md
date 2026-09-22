@@ -1,6 +1,6 @@
 # Session Desk
 
-Current snapshot: **0.2.1-prototype.1**.
+Current snapshot: **0.3.0-prototype.1**.
 
 Start on Windows: double-click `Session Desk.cmd`. Node.js 24+ required.
 

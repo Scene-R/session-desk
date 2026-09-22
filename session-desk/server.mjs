@@ -5,17 +5,47 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { DeskStore } from './store.mjs';
 import { listCodexThreads } from './codex.mjs';
+import { readCodexActivity } from './monitor.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
-export function createDeskServer({dbPath=resolve(root,'data/desk.sqlite'), workspace=resolve(root,'..'), codex=listCodexThreads}={}) {
+export function createDeskServer({dbPath=resolve(root,'data/desk.sqlite'), workspace=resolve(root,'..'), codex=listCodexThreads, monitor=readCodexActivity}={}) {
   mkdirSync(dirname(dbPath),{recursive:true});
   const store = new DeskStore(dbPath,workspace);
-  const runtime = {app:'session-desk', version:'0.2.1-prototype.1', instanceId:randomUUID(), pid:process.pid, startedAt:new Date().toISOString(), appRoot:root, dbPath:store.dbPath, workspace:store.workspace, shutdownToken:randomUUID()};
+  const runtime = {app:'session-desk', version:'0.3.0-prototype.1', instanceId:randomUUID(), pid:process.pid, startedAt:new Date().toISOString(), appRoot:root, dbPath:store.dbPath, workspace:store.workspace, shutdownToken:randomUUID()};
   let closing=false;
   let integration = {mode:'manual',available:null,description:'슬롯 배정은 작업 관리입니다. AI 자동 실행은 하지 않습니다.'};
   let discovery;
   let discovered;
   let discoveredAt=0;
+  const observations=new Map(), observing=new Map();
+  async function discover(force=false) {
+    if(!force && discovered && Date.now()-discoveredAt<30000)return discovered;
+    discovery ||= Promise.resolve().then(()=>codex(workspace)).then(result=>{
+      discovered=result; discoveredAt=Date.now();
+      integration={...integration,available:result.available,error:result.error,checkedAt:result.checkedAt || new Date().toISOString()};
+      if(result.available) {
+        const ids=new Set(result.threads.map(t=>t.id));
+        for(const id of observations.keys())if(!ids.has(id))observations.delete(id);
+      }
+      return result;
+    }).finally(()=>{discovery=null;});
+    return discovery;
+  }
+  const failedObservation=(threadId,error)=>({threadId,available:false,checkedAt:new Date().toISOString(),source:'stored-history',liveState:'unknown',latestTurn:null,outcome:'unknown',latestRequest:null,latestResponse:null,latestFinal:null,messages:[],activity:[],notification:null,error});
+  async function observe(threads,force=false) {
+    const fresh=threads.filter(t=>!observing.has(t.id) && (force || !observations.has(t.id) || Date.now()-observations.get(t.id).at >= (observations.get(t.id).value.available?20000:5000)));
+    if(fresh.length) {
+      const batch=Promise.resolve().then(()=>monitor(workspace,fresh)).then(result=>{
+        const byId=new Map((result?.observations || []).map(o=>[o.threadId,o]));
+        for(const t of fresh)observations.set(t.id,{at:Date.now(),value:byId.get(t.id) || failedObservation(t.id,'작업 이력을 확인하지 못했습니다. 다시 조회해 주세요.')});
+      }).catch(()=>{
+        for(const t of fresh)observations.set(t.id,{at:Date.now(),value:failedObservation(t.id,'Codex 이력 연결을 확인하지 못했습니다. 다시 조회해 주세요.')});
+      }).finally(()=>{for(const t of fresh)observing.delete(t.id);});
+      for(const t of fresh)observing.set(t.id,batch);
+    }
+    await Promise.all([...new Set(threads.map(t=>observing.get(t.id)).filter(Boolean))]);
+    return new Map(threads.map(t=>[t.id,observations.get(t.id)?.value || failedObservation(t.id,'이력을 확인하지 못했습니다.')]));
+  }
   const server = http.createServer(async (req,res) => {
     const send = (status,data,type='application/json; charset=utf-8') => {
       res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",'Referrer-Policy':'no-referrer'});
@@ -46,11 +76,32 @@ export function createDeskServer({dbPath=resolve(root,'data/desk.sqlite'), works
       if (req.method==='GET' && url.pathname==='/api/state') return send(200,{...store.snapshot(),integration,runtime});
       if (req.method==='GET' && url.pathname==='/api/export') { res.setHeader('Content-Disposition','attachment; filename="session-desk-export.json"');return send(200,store.snapshot()); }
       if (req.method==='GET' && url.pathname==='/api/codex/threads') {
-        if(url.searchParams.get('refresh')!=='1' && discovered && Date.now()-discoveredAt<30000) return send(200,discovered);
-        discovery ||= Promise.resolve().then(()=>codex(workspace)).then(result=>{
-          discovered=result;discoveredAt=Date.now();return result;
-        }).finally(()=>{discovery=null;});
-        const result=await discovery;integration={...integration,available:result.available,error:result.error,checkedAt:result.checkedAt || new Date().toISOString()}; return send(200,result);
+        return send(200,await discover(url.searchParams.get('refresh')==='1'));
+      }
+      if (req.method==='GET' && url.pathname==='/api/monitor') {
+        const force=url.searchParams.get('refresh')==='1';
+        const result=await discover(force);
+        if(!result.available)return send(200,{...result,monitoredCount:0,scope:'local-codex'});
+        const projectId=url.searchParams.get('projectId');
+        if(projectId && !result.projects.some(p=>p.id===projectId))return send(404,{error:'선택한 프로젝트를 찾을 수 없습니다. 전체 프로젝트로 다시 조회하세요.'});
+        const threads=result.threads.filter(t=>!projectId || t.projectId===projectId).sort((a,b)=>(b.updatedAt || 0)-(a.updatedAt || 0));
+        const watched=threads.slice(0,24);
+        const current=await observe(watched,force);
+        const values=[...current.values()];
+        const errors=values.filter(o=>!o.available).length;
+        const available=errors===0 || errors<values.length;
+        const warning=[result.warning,threads.length>24?'최근 24개 작업을 자동 관찰합니다. 나머지는 작업 상세에서 조회하거나 프로젝트를 선택하세요.':'',errors?`${errors}개 작업의 이력 조회에 실패했습니다. 작업 상세에서 다시 조회할 수 있습니다.`:''].filter(Boolean).join(' ');
+        return send(200,{...result,available,checkedAt:new Date().toISOString(),threads:threads.map(t=>({...t,observation:current.get(t.id) || null})),monitoredCount:values.filter(o=>o.available).length,warning,...(!available?{error:'Codex 작업 이력을 확인하지 못했습니다. 이전 내용을 최신 상태로 사용하지 마세요.'}:{})});
+      }
+      const monitorMatch=url.pathname.match(/^\/api\/monitor\/threads\/([^/]+)$/);
+      if (req.method==='GET' && monitorMatch) {
+        const result=await discover();
+        if(!result.available)return send(503,{error:'작업 목록 연결을 확인하지 못했습니다. 다시 조회해 주세요.'});
+        const id=decodeURIComponent(monitorMatch[1]);
+        const thread=result.threads.find(t=>t.id===id);
+        if(!thread)return send(404,{error:'조회 가능한 Codex 작업이 아닙니다.'});
+        const current=await observe([thread],url.searchParams.get('refresh')==='1');
+        return send(200,{thread,observation:current.get(id)});
       }
       if (req.method==='POST' && url.pathname==='/api/works') return send(201,store.createWork(body));
       if (req.method==='POST' && url.pathname==='/api/dispatch') return send(200,store.dispatch());

@@ -1,5 +1,16 @@
 # Session Desk 상태 · 2026-09-22
 
+## 최신 완료: 0.3.0-prototype.1 — 자동 모니터링
+
+- 기본화면에서 실제 Codex 프로젝트/작업/최근요청/진행메시지/최종응답 자동표시. 별도 관리등록 불필요. 프로젝트선택 유지·검색·대화/파일변경/명령결과/서브에이전트활동 상세.
+- 첫관찰은 과거이력으로 기준설정, 새 terminal 결과만 강조/확인, 브라우저 recent100 ID로 새로고침 중복방지. 화면활성시30초갱신, 서버20초캐시/동시요청합침, 최근24작업·작업당3turn/60item 수집.
+- 현재 실행상태는 미확인. 저장턴의 완료시각이 있는 경우만 최근요청 결과를 표시. 조회경합/겹치지않는이력은 unknown+경고. reasoning/명령원문·출력/diff 제외. 원본 작업의 start/resume/interrupt 호출 없음.
+- 최종54/54 Node검사와 UI구문검사 통과. 독립review P2두건/P3한건 수정 및 재검증. 메인 실제4318에서 두프로젝트 갱신/대화/390px/실제 서버끊김·복구 확인. Luna 격리4329에서 알림·확인·reload·실패·복구·빈프로젝트 PASS. QA_MONITOR.md, QA_MONITOR_LUNA.md 참조.
+- 최종서버 PID67756, `http://127.0.0.1:4318/`. 루트 Session Desk.cmd로 시작, 관제실종료 또는 끄기.cmd로 자체서버만 종료. 기존 관리기록5개 보존 및 개발단위1개 기록. SQLite schema1 유지.
+- 담당: monitor_collector/monitor_ui(부모모델), monitor_review(부모모델), monitor_qa(gpt-5.6-luna/low), 메인 API/통합/Git. TASKS.md 참조.
+- 남은범위: 관제실 자연어입력→전용Codex세션 실행 및 승인/질문/취소 연결, 이후 최대3개 자동분담. 외부접속/무료웹DB는 아직 계획. 노가리 yellow README초안은 별도로 보존 중.
+- 다음첫행동: 자동 모니터링에서 프로젝트선택 후 작업상세를 사용. 후속개발은 전용세션 단일 명령실행부터 구현하고 기존 데스크톱세션 중복resume를 피한다.
+
 ## GitHub 보관 완료
 
 현재 소스0.2.1을 비공개 https://github.com/Scene-R/session-desk 에 push했다. 소스커밋 a50cd62, 태그 session-desk-v0.2.1-prototype.1. 별도checkout output/session-desk-git, 복사본26/26 통과. DB/로그/비밀/게임 제외. 상세 GIT_BACKUP.md. 아래 Git미완료 기록은 업로드 전 이력이다. 라이브 실행/DB 유지, 웹배포 아님.
@@ -75,3 +86,9 @@ Node 24 내장 HTTP + SQLite WAL + 한국어 반응형 UI, 별도 패키지 설�
 추가 Git 확인: git diff --numstat 조회에서 fatal: mmap failed: Invalid argument가 발생했다. git status는 session-desk 미추적 상태를 확인했다. 기존 인덱스/객체 파일 수정이나 복구 명령은 실행하지 않았다. 작성자 설정과 함께 저장소 읽기 오류를 후속 진단해야 한다.
 
 최종 설정 검증: 사용자 실행 환경의 codex mcp get session_desk --json에서 enabled:true, 기대한 node/mcp.mjs 절대 경로를 확인했다. 실제 새 세션 도구 노출은 해당 세션 시작 후 확인 대상이다. 세션 열기 링크도 브라우저에서 표시 확인했고 임의 자동 이동은 하지 않았다.
+
+## 노가리 yellow 저장소 브랜딩 진행
+사용자 기존캐릭터 설정있음 확인, 이미지링크/PC경로/특징 입력 대기. yellow/cream/ink SVG배너 타이포초안·상태스트립·workflow 제작, XML3개유효, README문서/이미지8링크확인. public앱변경없음. 독립작업자 nogari_readme(부모모델)가 output/session-desk-git/README.md 담당, 메인은 docs/brand3SVG. GitHub push/렌더확인은 캐릭터 반영 뒤 진행. 다음첫행동: 기존 노가리자료 확인, 배너에 반영, 실제GitHub렌더검증 후 commit/push. README원본은 docs/brand/REPOSITORY_README.md에 복사보존(저장소루트기준링크).
+
+## 자연어명령/자동모니터링 개선안
+사용자 요청에 따라 docs/COMMAND_CENTER_PROPOSAL.md 작성. 자동모니터링→전용세션자연어실행→최대3작업분담 제안. 현재코드의 별도조회server 상태한계와 기존데스크톱세션중복resume방지를 명시. 구현/자동실행/외부전송 없음. 다음첫행동: 사용자선택범위에따라 자동모니터링부터 개발. 노가리브랜딩은 기존캐릭터자료 대기상태 유지.

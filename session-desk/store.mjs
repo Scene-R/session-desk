@@ -124,7 +124,7 @@ export class DeskStore {
   }
   snapshot() {
     const rows = this.rows(), works = rows.map(r => this.enriched(r, rows));
-    return { works, lanes: LANES.map(id => ({ id, workId: works.find(w => w.lane === id)?.id ?? null })), events: this.db.prepare('SELECT * FROM events ORDER BY id DESC LIMIT 500').all(), workspace: this.workspace, version: '0.2.0-prototype.1', schemaVersion: 1 };
+    return { works, lanes: LANES.map(id => ({ id, workId: works.find(w => w.lane === id)?.id ?? null })), events: this.db.prepare('SELECT * FROM events ORDER BY id DESC LIMIT 500').all(), workspace: this.workspace, version: '0.3.0-prototype.1', schemaVersion: 1 };
   }
   createWork(payload) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) fail('작업 입력을 확인하세요.');
