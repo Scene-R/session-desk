@@ -1,0 +1,268 @@
+{
+  "date": "2026-10-22",
+  "kind": "app",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 87,
+      "sha256": "cbfe0b4b257d6859b393e89d90df9510369823d56948c674f7b34ec4d9cb2ee7"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1963,
+      "sha256": "c0513bab5e9529dff47437aeffc6c8d8fccb16891aef49b53835ca3a6195593f"
+    },
+    {
+      "path": "cli.mjs",
+      "bytes": 1222,
+      "sha256": "eff75b162d1c79a4ea775a32ebd5de46e1b374f9f793bf6c1e76b39aed15202a"
+    },
+    {
+      "path": "codex.mjs",
+      "bytes": 5479,
+      "sha256": "f601d7f2fbaa899c81386be2ba4ef65cd692fa5ec7c0753a9cd0a6c141295eb9"
+    },
+    {
+      "path": "docs/brand/DRAFT.md",
+      "bytes": 386,
+      "sha256": "975fa8c652af74cf380bd650d2cd0a5370862d7e026eefab906812c34890da25"
+    },
+    {
+      "path": "docs/brand/nogari-hero.svg",
+      "bytes": 2168,
+      "sha256": "41531e33d7f8dc7660e8c5818783f4f421596e297c8eb64e8fdc159d09252aad"
+    },
+    {
+      "path": "docs/brand/REPOSITORY_README.md",
+      "bytes": 4904,
+      "sha256": "e8e4e7644a8e435381b5cb3b7cfca9841011bab5c0f3f588dc8ccb42529d1cce"
+    },
+    {
+      "path": "docs/brand/status-strip.svg",
+      "bytes": 648,
+      "sha256": "1138a4ccbef9d763aca6e6ba48562f8e802c456a599fd85adb7d4abbaf059ea5"
+    },
+    {
+      "path": "docs/brand/workflow.svg",
+      "bytes": 1591,
+      "sha256": "1b6720bc21f740476084c453b108b5bc8b97795928a81c696ff496cc82747925"
+    },
+    {
+      "path": "docs/COMMAND_CENTER_PROPOSAL.md",
+      "bytes": 5335,
+      "sha256": "2d3128f78bcc9782d7b4573366baaf84d757b9b99a6373c110fdac04c5af6990"
+    },
+    {
+      "path": "docs/CONTRACT.md",
+      "bytes": 2182,
+      "sha256": "f8323c130039e1cbd031d15332e8058207f9ff692abca664fe4b4d6e43031dcf"
+    },
+    {
+      "path": "docs/CONTRACT_V2.md",
+      "bytes": 3709,
+      "sha256": "1dc2b7a9856364316ad96df51a140a1e90bdc68e0cf75d9a253c04365f88abfa"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "bytes": 5646,
+      "sha256": "2959abaf9a9c26380d56d6b87e9a6040267d350c1de2a5bd56c8c08d4cdf33de"
+    },
+    {
+      "path": "docs/DISCOVERY_CONTRACT.md",
+      "bytes": 2192,
+      "sha256": "c2d26f308db7d476a4a3643192bf6a96248d68cf6640c17bd54fe98d191b92c7"
+    },
+    {
+      "path": "docs/GIT_BACKUP.md",
+      "bytes": 2020,
+      "sha256": "f3c812651c165431b95ff881e25e8c16325d103594ff3a7b8a76dbe86383c556"
+    },
+    {
+      "path": "docs/MONITOR_CONTRACT.md",
+      "bytes": 5105,
+      "sha256": "0c7ca065bd8d3f20743736e5dff9dfae30b0ec74c0cde9f3e029da9beb21d791"
+    },
+    {
+      "path": "docs/QA.md",
+      "bytes": 1688,
+      "sha256": "9e83a05b74db30395790caee4984096943051fa04b6d2bdccc4426a0b34b0117"
+    },
+    {
+      "path": "docs/QA_MONITOR.md",
+      "bytes": 3245,
+      "sha256": "f7c917e2f75e2ba06a35f26a69825f8af933a2b328daca2f25cf78bf1f385616"
+    },
+    {
+      "path": "docs/QA_MONITOR_LUNA.md",
+      "bytes": 1322,
+      "sha256": "f96ca70daada929187ecb80c2dc2547da2cbfacc0718a10965d2b0bca6b010fc"
+    },
+    {
+      "path": "docs/QA_V2.md",
+      "bytes": 1463,
+      "sha256": "562ce7b35ee4957bd9f3ab2cabcd151ba1ad4880ee8114a3588673b30d929574"
+    },
+    {
+      "path": "docs/QA_V2_LUNA.md",
+      "bytes": 1734,
+      "sha256": "7c659d32ecf463324858b08032e7b152e8d72d0bebea1370a906e1d6993efc6f"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "bytes": 12655,
+      "sha256": "fd95523321d7f5abcd79d08f204bedae4e6b4492be6a48974d368f57ce62733e"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "bytes": 3350,
+      "sha256": "18df5e4029d5480804ef61d5848b21ecaa45bbd763076845da1da79bf79d8130"
+    },
+    {
+      "path": "docs/VERSIONING.md",
+      "bytes": 1056,
+      "sha256": "7a50e94f350051bc3d0f13293ebf02bb3e4adb1931b74da957645e1160370baa"
+    },
+    {
+      "path": "manager.mjs",
+      "bytes": 4586,
+      "sha256": "aba603c3ddad479291fee67f02b8c8c5dd8421640110be1c8a7bc71eecb4f01c"
+    },
+    {
+      "path": "mcp.mjs",
+      "bytes": 4567,
+      "sha256": "a832236426b720e624abf49b6540b329120a29d36dafbbd63118a9f573c9dc9d"
+    },
+    {
+      "path": "monitor.mjs",
+      "bytes": 11277,
+      "sha256": "bce8da5d296f2e3398bc8cbc478059d49da851d3ce6ca71123d5ac731271566b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 267,
+      "sha256": "2e399bd421d51c38557843123a88e7a1542fe8dbf6fe4cfe56ef719fde6a459f"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 51108,
+      "sha256": "5f25a114f9ce3c5941c8d29f3918835e5d7c238e1b738d567a69e02a0cb3b78e"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 20504,
+      "sha256": "4e40f4af6a76034df1896914b83ce08d2b380e63428d7f5fd1cb1dce99cc279a"
+    },
+    {
+      "path": "public/style.css",
+      "bytes": 30717,
+      "sha256": "b24734cd4e4cd317ccabb693fc374187096f8d60942a80463dbc7d44608bfef3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8556,
+      "sha256": "dae471d6e9efb68611558bff1df5981e8b576c1edbf42a02b4c4bade93a92720"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 9917,
+      "sha256": "d8c58836d22116405ada21293e2788b3a735e1ae107fbb6b459c86421adcf39d"
+    },
+    {
+      "path": "start.cmd",
+      "bytes": 243,
+      "sha256": "eb2ed983589247991048649071788eae82e23be9ad33815d3b55817577b9b3b5"
+    },
+    {
+      "path": "start.ps1",
+      "bytes": 404,
+      "sha256": "32ab403ba8fa0e28e803be6c1ac3e72c7c251bbca59d758bb3e130685d200f41"
+    },
+    {
+      "path": "status.cmd",
+      "bytes": 221,
+      "sha256": "9c848bad4ffb3aea9f4ccbb661cc59a1b58be8adf746686c83a22884e55b7431"
+    },
+    {
+      "path": "stop.cmd",
+      "bytes": 235,
+      "sha256": "d43fa86afc1359c3b3a2ec6ae14cdbf8be346abf45c650dd4b9ab79de840dc94"
+    },
+    {
+      "path": "store.mjs",
+      "bytes": 17028,
+      "sha256": "9856fac1ee28a78115c05f9fbdb8cc9e76e6af734e63033a130b0bfdf5b30e74"
+    },
+    {
+      "path": "tests/codex-discovery.test.mjs",
+      "bytes": 4257,
+      "sha256": "fe48e1324e500b7904632a37be664936301b80aa25b3715e9afbb55113991912"
+    },
+    {
+      "path": "tests/fixtures/discovery-fake.mjs",
+      "bytes": 2592,
+      "sha256": "ddbab423f8667c387df25bfac7f2f09b0fc30ec419f44615e0c1f0ad32e71d88"
+    },
+    {
+      "path": "tests/fixtures/monitor-fake.mjs",
+      "bytes": 5857,
+      "sha256": "ba41913ffb26fc27ff02c099dea8a21201339eae504f9ac66800af9527ec542d"
+    },
+    {
+      "path": "tests/manager.test.mjs",
+      "bytes": 2446,
+      "sha256": "dd5ece88591c5c419f8c2c63baa6dd8192e244f3757c4804c6c96d33c9594a9c"
+    },
+    {
+      "path": "tests/mcp.test.mjs",
+      "bytes": 2490,
+      "sha256": "93fcfd529884654e3933be40d72d8faf49933738ab96834e2b49c0e461f58cfa"
+    },
+    {
+      "path": "tests/monitor-collector.test.mjs",
+      "bytes": 8143,
+      "sha256": "47ac52c78cf75d72b370de34fd2b4db8ffde38d086a1d6b64f31887dc8e66b19"
+    },
+    {
+      "path": "tests/monitor-server.test.mjs",
+      "bytes": 6048,
+      "sha256": "79af3a5a267c429082fe36b127277d0992b9696e7ac473a949a2567141e77fc8"
+    },
+    {
+      "path": "tests/review-v2.test.mjs",
+      "bytes": 3110,
+      "sha256": "105202f5b9158dd7e688e3a69092877ab7e57820e9649a2798a22c4cfc04bb85"
+    },
+    {
+      "path": "tests/review.test.mjs",
+      "bytes": 2563,
+      "sha256": "2436fe04a957818ec7c596696937b47c7ae2e6006c5bf470c81a260459e6d0d6"
+    },
+    {
+      "path": "tests/runtime.test.mjs",
+      "bytes": 1642,
+      "sha256": "3f2dcc35c38d8796b57cc03e843bb8611c228986e59dbda92ef19bf009ec1c1c"
+    },
+    {
+      "path": "tests/server.test.mjs",
+      "bytes": 2138,
+      "sha256": "d5e79efc7c8bbcef8e0b8d0e132dd7067f68ae315cd4278a463c48fb55a7c576"
+    },
+    {
+      "path": "tests/store-v2.test.mjs",
+      "bytes": 8705,
+      "sha256": "dc63cbfbce5899aa92873e4d75f53283dc77fadd52fa08eb22d4641f9c221863"
+    },
+    {
+      "path": "tests/store.test.mjs",
+      "bytes": 7665,
+      "sha256": "2639a8f123344e91aa2f76122514ad868fc8b8f6777987cf6a023622dd5b86a3"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "data/",
+      "reason": "separate/runtime directory"
+    }
+  ],
+  "scope": "Source snapshot; excluded private/runtime/media files remain local. Existing remote files are not deleted. No new product QA implied."
+}

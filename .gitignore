@@ -1,7 +1,9 @@
+data/
+*.log
 .env
 .env.*
 !.env.example
-**/data/
-*.sqlite*
-*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 node_modules/
